@@ -37,6 +37,7 @@ type Match struct {
 	Address          string  `json:"address,omitempty"`
 	DatumHash        string  `json:"datum_hash,omitempty"`
 	DatumType        string  `json:"datum_type,omitempty"`
+	Datum            *string `json:"datum,omitempty"`
 	Value            Value   `json:"value,omitempty"`
 	CreatedAt        Point   `json:"created_at,omitempty"`
 	SpentAt          SpentAt `json:"spent_at,omitempty"`

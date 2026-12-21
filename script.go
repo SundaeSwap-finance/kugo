@@ -24,6 +24,7 @@
 package kugo
 
 import (
+	"bytes"
 	"context"
 	"encoding/hex"
 	"encoding/json"
@@ -72,6 +73,13 @@ func (s *Script) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Script) UnmarshalJSON(data []byte) error {
+	// If the `?resolve_hashes` flag is set, Kupo will send `"script": null` for
+	// outputs without a script. This acts as a guard so deserialization doesn't
+	// blow up.
+	if string(bytes.TrimSpace(data)) == "null" {
+		return nil
+	}
+
 	var r struct {
 		Language string
 		Script   string

@@ -50,6 +50,7 @@ var opts struct {
 	SpentBefore   uint64
 	SpentAfter    uint64
 	Overlapping   uint64
+	ResolveHashes bool
 }
 
 func main() {
@@ -130,6 +131,12 @@ func main() {
 			EnvVars:     []string{"OVERLAPPING"},
 			Destination: &opts.Overlapping,
 		},
+		&cli.BoolFlag{
+			Name:        "resolve-hashes",
+			Usage:       "Resolve datum and script hashes",
+			Value:       false,
+			Destination: &opts.ResolveHashes,
+		},
 	}
 	app.Action = action
 	err := app.Run(os.Args)
@@ -170,6 +177,10 @@ func action(_ *cli.Context) error {
 	}
 	if opts.Overlapping > 0 {
 		filters = append(filters, kugo.Overlapping(opts.Overlapping))
+	}
+
+	if opts.ResolveHashes {
+		filters = append(filters, kugo.ResolveHashes())
 	}
 
 	if opts.CreatedBefore > 0 {
