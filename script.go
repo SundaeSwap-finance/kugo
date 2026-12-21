@@ -73,10 +73,9 @@ func (s *Script) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Script) UnmarshalJSON(data []byte) error {
-	// If the `?resolve_hashes` flag is set, Kupo will send `"script": null` for
-	// outputs without a script. This acts as a guard so deserialization doesn't
-	// blow up.
+	// Following encoding/json/v2 semantics: Decode JSON null to zero value.
 	if string(bytes.TrimSpace(data)) == "null" {
+		*s = Script{}
 		return nil
 	}
 

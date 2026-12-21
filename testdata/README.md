@@ -1,5 +1,15 @@
 # Test fixtures
 
+## UTxOs with no script: no_script.json
+
+`no_script.json` holds two test fixtures of UTxOs, without a script attached:
+
+| Index | `"script"` field | Use-case                                                            |
+| ----- | ---------------- | ------------------------------------------------------------------- |
+| 0     | `null`           | Kupo `v2.10.0+` with `resolve_hashes` flag                          |
+| 1     | Absent           | Kupo pre-`v2.10.0`, or post-`v2.10.0` without `resolve_hashes` flag |
+
+
 ## Resolved script & datum hashes: resolved_hashes.json
 
 `resolved_hashes.json` holds three test fixtures of UTxOs related to Kupo
