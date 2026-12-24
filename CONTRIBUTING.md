@@ -10,13 +10,24 @@ Do not hesitate to upvote discussions or comments to show your interest!
 
 #### 2. Code
 
-Make sure you have [Go 1.17 or later installed](https://go.dev/doc/install).
+Make sure you have the Go version named in `go.mod` or later [installed](https://go.dev/doc/install).
 
-The tests can be run with 
+Every pull request must pass these checks, which CI runs and which you can run locally first:
+
+| Check | CI job | Command |
+| ----- | ------ | ------- |
+| Tests (Go 1.26.x and 1.27.x) | `go-test` | `go test ./...` |
+| Nil-safety analysis (Go 1.26.x) | `nilaway` | `nilaway ./...` |
+
+Install [nilaway](https://github.com/uber-go/nilaway) with:
 
 ```
-go test ./...
+go install go.uber.org/nilaway/cmd/nilaway@latest
 ```
+
+`nilaway` analyses test files too. In tests, use `require` instead of `assert` for checks that guard later indexing or dereferencing, such as the error from decoding into a slice, so the test stops before it can use a nil value.
+
+`make test` runs the tests with `-race`, and `make format` formats the code.
 
 ## About Issues / Discussion
 
