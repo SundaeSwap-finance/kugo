@@ -39,13 +39,14 @@ import (
 )
 
 type matchesOptions struct {
-	spent     bool
-	unspent   bool
-	pattern   string
-	policyId  string
-	assetName string
-	txHash    string
-	txIx      *int // This is a pointer so we can distinguish between null and 0
+	spent         bool
+	unspent       bool
+	pattern       string
+	policyId      string
+	assetName     string
+	txHash        string
+	txIx          *int // This is a pointer so we can distinguish between null and 0
+	resolveHashes bool // Have Kupo (v2.10.0+) resolve datums and scripts
 	// Pagination properties
 	created_before uint64
 	spent_before   uint64
@@ -133,6 +134,13 @@ func (o matchesOptions) apply(url *url.URL) {
 				url.Path += fmt.Sprintf("/%v.*", o.policyId)
 			}
 		}
+	}
+
+	if o.resolveHashes {
+		if qs != "" {
+			qs += "&"
+		}
+		qs += "resolve_hashes"
 	}
 
 	// Handle explicit patterns
@@ -277,6 +285,14 @@ func AssetID(assetID shared.AssetID) MatchesFilter {
 	return func(o *matchesOptions) {
 		o.policyId = assetID.PolicyID()
 		o.assetName = assetID.AssetName()
+	}
+}
+
+// ResolveHashes asks Kupo to resolve datum and script hashes, if known.
+// Requires Kupo v2.10.0 or later; earlier versions ignore the flag.
+func ResolveHashes() MatchesFilter {
+	return func(o *matchesOptions) {
+		o.resolveHashes = true
 	}
 }
 

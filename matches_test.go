@@ -124,6 +124,16 @@ func Test_Options(t *testing.T) {
 			expected: base + "/www",
 		},
 		{
+			label:    "resolve hashes",
+			options:  []MatchesFilter{ResolveHashes()},
+			expected: base + "?resolve_hashes",
+		},
+		{
+			label:    "pattern unspent resolve hashes",
+			options:  []MatchesFilter{OnlyUnspent(), ResolveHashes(), Pattern("www")},
+			expected: base + "/www?unspent&resolve_hashes",
+		},
+		{
 			label: "mixed",
 			options: []MatchesFilter{
 				Overlapping(123),

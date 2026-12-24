@@ -37,11 +37,12 @@ type Match struct {
 	Address          string  `json:"address,omitempty"`
 	DatumHash        string  `json:"datum_hash,omitempty"`
 	DatumType        string  `json:"datum_type,omitempty"`
+	Datum            *string `json:"datum,omitempty"`
 	Value            Value   `json:"value,omitempty"`
 	CreatedAt        Point   `json:"created_at,omitempty"`
 	SpentAt          SpentAt `json:"spent_at,omitempty"`
 	ScriptHash       string  `json:"script_hash,omitempty"`
-	Script           Script  `json:"script,omitempty"`
+	Script           *Script `json:"script,omitempty"`
 }
 
 type Value shared.Value

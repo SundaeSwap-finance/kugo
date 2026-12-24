@@ -24,6 +24,7 @@
 package kugo
 
 import (
+	"bytes"
 	"context"
 	"encoding/hex"
 	"encoding/json"
@@ -72,6 +73,12 @@ func (s *Script) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Script) UnmarshalJSON(data []byte) error {
+	// Following encoding/json/v2 semantics: Decode JSON null to zero value.
+	if string(bytes.TrimSpace(data)) == "null" {
+		*s = Script{}
+		return nil
+	}
+
 	var r struct {
 		Language string
 		Script   string
